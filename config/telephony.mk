@@ -16,9 +16,11 @@ PRODUCT_PACKAGES += \
     messaging \
     Stk
 
-# Default ringtone
+# Default ringtone (GApps supplies Pixel defaults)
+ifneq ($(WITH_GMS),true)
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.config.ringtone=Orion.ogg
+endif
 
 # Tethering - allow without requiring a provisioning app
 # (for devices that check this)
