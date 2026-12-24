@@ -15,4 +15,7 @@ echo -e "${pnk}*   ╚═╝ ╩ ╩ ╩ ╩ ╚═╝ ╩╚═ ╩ ╩"
 echo -e "${wht}* by ${pnk}ArmSM"
 echo -e "${ppl}* THANK YOU FOR BUILDING PROJECT SAKURA ${pnk}✿ ❀ ✿"
 echo -e "${ppl}=========================================================================="
-echo -e "${cya}You can execute the createjson.sh in vendor/lineage/build/tools to generate an OTA json for pushing OTA updates.${rst}"
+# OTA JSON is only available for official builds.
+if grep -qx 'ro.sakura.display.version=OFFICIAL' "${OUT:-}/system/build.prop" 2>/dev/null; then
+    echo -e "${cya}You can execute the createjson.sh in vendor/lineage/build/tools to generate an OTA json for pushing OTA updates.${rst}"
+fi

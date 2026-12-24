@@ -5,6 +5,16 @@ wht='\033[1;37m'   # bold white
 cya='\033[0;36m'   # cyan
 rst='\033[0m'
 
+if [ -z "${OUT:-}" ] || [ ! -f "$OUT/system/build.prop" ]; then
+    echo "OUT is not set or $OUT/system/build.prop was not found." >&2
+    exit 1
+fi
+
+if ! grep -qx 'ro.sakura.display.version=OFFICIAL' "$OUT/system/build.prop"; then
+    echo "OTA JSON generation is only available for OFFICIAL builds." >&2
+    exit 1
+fi
+
 echo "# GENERATING OTA JSON #"
 echo "{"
 echo '"response": ['
